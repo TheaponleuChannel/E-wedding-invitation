@@ -11,7 +11,7 @@ const WEDDING_DATA = {
   meta: {
     siteTitle: "សិរីមង្គលអាពាហ៍ពិពាហ៍ | ធា សុខនៅ & ផាន់ សុផានណា",
     description:
-      "លិខិតអញ្ជើញអេឡិចត្រូនិច — ពិធីមង្គលការរបស់លោក ធា សុខនៅ និងកញ្ញា ផាន់ សុផានណា ថ្ងៃអាទិត្យ ទី១០ ខែមករា ឆ្នាំ២០២៧ នៅភូមិអង្គ្រង២ ឃុំក្រញូង ស្រុកកំចាយមារ ខេត្តព្រៃវែង។",
+      "លិខិតអញ្ជើញអេឡិចត្រូនិច — ពិធីមង្គលការរបស់លោក ធា សុខនៅ និងកញ្ញា ផាន់ សុផានណា ថ្ងៃចន្ទ ទី១១ ខែមករា ឆ្នាំ២០២៧ នៅភូមិអង្គ្រង២ ឃុំក្រញូង ស្រុកកំចាយមារ ខេត្តព្រៃវែង។",
   },
 
   /* ---- Personalized guest links -----------------------------------------
@@ -35,27 +35,27 @@ const WEDDING_DATA = {
       nameLatin: "Tha Sokhanov",
       role: "កូនកំលោះ",
       roleEn: "The Groom",
-      phone: "012 345 678",
-      phoneLatin: "012345678",
+      phone: "012 791 543",
+      phoneLatin: "012791543",
       initial: "S",
     },
     bride: {
       name: "វីន សុផាន់ណា",
-      nameLatin: "Vin Sophanna",
+      nameLatin: "Ven Sophanna",
       role: "កូនក្រមុំ",
       roleEn: "The Bride",
       phone: "098 765 432",
-      phoneLatin: "098765432",
+      phoneLatin: "0883366887",
       initial: "N",
     },
   },
 
   /* ---- Date ------------------------------------------------------------- */
   date: {
-    /* ISO string — the countdown counts down to this moment (18:30 local) */
-    iso: "2027-01-10T06:00:00+07:00",
-    display: "ថ្ងៃអាទិត្យ ទី១០ ខែមករា ឆ្នាំ២០២៧",
-    displayEn: "Sunday · January 10, 2027",
+    /* ISO string — the countdown ends at the first ceremony (06:00 Cambodia time) */
+    iso: "2027-01-11T06:00:00+07:00",
+    display: "ថ្ងៃចន្ទ ទី១១ ខែមករា ឆ្នាំ២០២៧",
+    displayEn: "Monday · January 11, 2027",
     buddhistEra: "ព.ស.២៥៧០",
   },
 
@@ -129,8 +129,8 @@ const WEDDING_DATA = {
       },
       {
         icon: "🤍",
-        year: "២០២៦",
-        yearEn: "2026",
+        year: "២០២៧",
+        yearEn: "2027",
         title: "ថ្ងៃមង្គលការ",
         titleEn: "Wedding Day",
         text: "ថ្ងៃដ៏ពិសេសបំផុតក្នុងជីវិតរបស់យើង ដែលយើងនឹងចាប់ផ្តើមដំណើរជីវិតថ្មីជាមួយគ្នា ក្រោមពរជ័យពីមនុស្សជាទីស្រឡាញ់ទាំងអស់គ្នា។",
@@ -332,7 +332,7 @@ const WEDDING_DATA = {
 
   /* ---- Music ------------------------------------------------------------ */
   music: {
-    src: "audio/wedding-music.wav",
+    src: "audio/wedding.wav",
     volume: 0.42,
     labelPlay: "បើកតន្ត្រី",
     labelPause: "បញ្ឈប់តន្ត្រី",
@@ -353,7 +353,7 @@ const WEDDING_DATA = {
     thanks: "សូមអរគុណសម្រាប់វត្តមាន",
     thanks2: "និងក្តីស្រឡាញ់របស់លោកអ្នក",
     withLove: "With Love ❤️",
-      copyright: "© ២០២៦ · សិរីមង្គលអាពាហ៍ពិពាហ៍",
+      copyright: "© ២០២៧ · សិរីមង្គលអាពាហ៍ពិពាហ៍",
   },
 };
 

@@ -380,19 +380,19 @@ Give every invitee a **unique URL that greets them by name**. When they open it:
 ### URL formats
 
 ```
-https://your-domain.com/?to=សុខ រតនា          ← works on every host (recommended)
-https://your-domain.com/to/សុខ រតនា          ← "pretty" URL (needs a rewrite rule)
+https://your-domain.com/?to=%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%9A%E1%9E%8F%E1%9E%93%E1%9E%B6  ← works on every host (recommended)
+https://your-domain.com/to/%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%9A%E1%9E%8F%E1%9E%93%E1%9E%B6  ← "pretty" URL (needs a rewrite rule)
 ```
 
-Names may be **Khmer or English**; spaces and Unicode are handled automatically.
+Names may be **Khmer or English**. The name must be URL-encoded before it is sent: spaces become `%20` and Khmer characters become UTF-8 percent codes. `URLSearchParams` decodes them on the invitation page.
 Opening the plain site (no parameter) shows the normal generic invitation.
 
 ### Generate the links
 
-**One by one** — just append the name (browsers encode it for you):
+**One by one** — use the generator for each name; do not type a raw name with spaces into the URL:
 
 ```
-https://sopheak-neath.netlify.app/?to=Sokha Vandy
+python3 tools/make_links.py --base https://sopheak-neath.netlify.app "Sokha Vandy" "សុខ រតនា"
 ```
 
 **Batch — the generator script** (recommended):
@@ -450,7 +450,7 @@ rewrite rule so unknown paths still load the invitation:
 WhatsApp / Telegram / Messenger / SMS — paste the personal link with a note:
 
 > សូមគោរពអញ្ជើញ លោក សុខ រតនា ចូលរួមក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ 🌸
-> https://sopheak-neath.netlify.app/?to=សុខ រតនា
+> https://sopheak-neath.netlify.app/?to=%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%9A%E1%9E%8F%E1%9E%93%E1%9E%B6
 
 `--whatsapp` generates exactly this message for each guest automatically.
 
