@@ -32,7 +32,7 @@ const WEDDING_DATA = {
   couple: {
     groom: {
       name: "ធា សុខនៅ",
-      nameLatin: "Tha Sokhanov",
+      nameLatin: "Thea Sokhanov",
       role: "កូនកំលោះ",
       roleEn: "The Groom",
       phone: "012 791 543",
@@ -111,8 +111,8 @@ const WEDDING_DATA = {
       },
       {
         icon: "🍽️",
-        year: "២០២២",
-        yearEn: "2022",
+        year: "២០២៥",
+        yearEn: "2025",
         title: "កាលបរិច្ឆេទដំបូង",
         titleEn: "First Date",
         text: "លើកដំបូងដែលយើងបានទៅញ៉ាំអាហារជុំគ្នាតែពីរនាក់ នៅភោជនីយដ្ឋានតូចមួយជាប់មាត់ទន្លេ។ ចាប់ពីថ្ងៃនោះមក យើងដឹងថាចង់ចំណាយពេលវេលាជាមួយគ្នាកាន់តែច្រើន។",
@@ -120,8 +120,8 @@ const WEDDING_DATA = {
       },
       {
         icon: "💍",
-        year: "២០២៥",
-        yearEn: "2025",
+        year: "២០២៦",
+        yearEn: "2026",
         title: "ពិធីភ្ជាប់ពាក្យ",
         titleEn: "Engagement",
         text: "នៅចំពោះមុខឪពុកម្តាយ និងសាច់ញាតិទាំងសងខាង យើងបានភ្ជាប់ពាក្យជាផ្លូវការ ដោយមានចិត្តរីករាយ និងសេចក្តីស្រឡាញ់យ៉ាងជ្រាលជ្រៅ។",
