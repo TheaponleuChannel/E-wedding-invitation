@@ -380,92 +380,87 @@ Give every invitee a **unique URL that greets them by name**. When they open it:
 ### URL formats
 
 ```
-https://your-domain.com/?to=%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%9A%E1%9E%8F%E1%9E%93%E1%9E%B6  ← works on every host (recommended)
-https://your-domain.com/to/%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%9A%E1%9E%8F%E1%9E%93%E1%9E%B6  ← "pretty" URL (needs a rewrite rule)
+https://your-domain.com/to/sok-ratana        ← clean slug URL (recommended on Vercel, via vercel.json)
+https://your-domain.com/?to=sok-ratana       ← clean slug query URL (works on every host)
+https://your-domain.com/?to=%E1%9E%9F%E1%9E%BB%E1%9E%81... ← direct encoded name fallback
 ```
 
-Names may be **Khmer or English**. The name must be URL-encoded before it is sent: spaces become `%20` and Khmer characters become UTF-8 percent codes. `URLSearchParams` decodes them on the invitation page.
+Map short English slugs to full Khmer names in `js/data.js → guest.list` so your links stay short, readable, and never turn into long `%E1%9E%...` codes in Messenger/Telegram/SMS. Unmapped direct names via `?to=` still work as a fallback.
 Opening the plain site (no parameter) shows the normal generic invitation.
 
 ### Generate the links
 
-**One by one** — use the generator for each name; do not type a raw name with spaces into the URL:
-
-```
-python3 tools/make_links.py --base https://sopheak-neath.netlify.app "Sokha Vandy" "សុខ រតនា"
-```
-
-**Batch — the generator script** (recommended):
+**From `js/data.js` (`guest.list`)** — recommended:
 
 ```bash
-# guests.txt → one name per line
-printf '%s\n' "សុខ រតនា" "Sokha Vandy" "ចន្ទ្រា សុខា" > guests.txt
-
-python3 tools/make_links.py --base https://sopheak-neath.netlify.app --file guests.txt
+python3 tools/make_links.py --base https://e-wedding-invitation-green.vercel.app --from-data --pretty
 ```
 
 Output:
 
 ```
-សុខ រតនា
-  https://sopheak-neath.netlify.app/?to=%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%9A%E1%9E%8F%E1%9E%93%E1%9E%B6
+សុខ រតនា នឹងភរិយា
+  https://e-wedding-invitation-green.vercel.app/to/sok-ratana
+```
 
-Sokha Vandy
-  https://sopheak-neath.netlify.app/?to=Sokha%20Vandy
-  ...
+**From a text file** (`slug=Display Name` or one plain name per line):
+
+```bash
+python3 tools/make_links.py --base https://e-wedding-invitation-green.vercel.app --file guests.txt --pretty
+```
+
+**One by one** — pass `slug=Display Name` or a plain name:
+
+```bash
+python3 tools/make_links.py --base https://e-wedding-invitation-green.vercel.app --pretty "sok-ratana=សុខ រតនា នឹងភរិយា"
 ```
 
 Handy flags:
 
-| Flag         | Purpose                                                        |
-|--------------|----------------------------------------------------------------|
-| `--whatsapp` | Also prints a ready-to-send `wa.me` share link per guest 🌸     |
-| `--pretty`   | Emits `/to/Name` links instead of `?to=Name`                   |
-| `--csv`      | `name,link` rows for Excel / Google Sheets                     |
-| `--param`    | Use another query key (default `to`)                           |
+| Flag          | Purpose                                                        |
+|---------------|----------------------------------------------------------------|
+| `--from-data` | Read slug → Khmer name pairs directly from `js/data.js`        |
+| `--whatsapp`  | Also prints a ready-to-send `wa.me` share link per guest 🌸     |
+| `--pretty`    | Emits `/to/slug` links instead of `?to=slug`                   |
+| `--csv`       | `name,link` rows for Excel / Google Sheets                     |
+| `--param`     | Use another query key (default `to`)                           |
 
-**Google Sheets bulk formula** (if you keep the guest list in a sheet):
+**Google Sheets bulk formula** (if you keep guest slugs in column A):
 
 ```
-=CONCAT("https://sopheak-neath.netlify.app/?to=", ENCODEURL(A2))
+=CONCAT("https://e-wedding-invitation-green.vercel.app/to/", A2)
 ```
 
-### Pretty URLs (optional)
+### Pretty URLs
 
-`?to=` links work everywhere with zero setup. For `/to/Name` links, add a
-rewrite rule so unknown paths still load the invitation:
-
-- **Netlify** — create `public/_redirects` (or `_redirects` in the site root) with:
-  ```
-  /to/*  /index.html  200
-  ```
-- **Vercel** — add `vercel.json` in the site root:
-  ```json
-  { "rewrites": [{ "source": "/to/:name", "destination": "/index.html" }] }
-  ```
-- **GitHub Pages** — no rewrite support → keep using `?to=` links.
+- **Vercel** — already configured in `vercel.json` (`/to/:slug` and `/to/*` assets rewrite automatically).
+- **Netlify** — create `_redirects` in the site root with `/to/* /index.html 200` (and use `?to=slug` if assets are relative).
+- **GitHub Pages** — no rewrite support → use `?to=slug` links (`https://your-site.com/?to=sok-ratana`).
 
 ### Sending the invitation
 
 WhatsApp / Telegram / Messenger / SMS — paste the personal link with a note:
 
-> សូមគោរពអញ្ជើញ លោក សុខ រតនា ចូលរួមក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ 🌸
-> https://sopheak-neath.netlify.app/?to=%E1%9E%9F%E1%9E%BB%E1%9E%81%20%E1%9E%9A%E1%9E%8F%E1%9E%93%E1%9E%B6
+> សូមគោរពអញ្ជើញ សុខ រតនា នឹងភរិយា ចូលរួមក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ 🌸
+> https://e-wedding-invitation-green.vercel.app/to/sok-ratana
 
 `--whatsapp` generates exactly this message for each guest automatically.
 
 ### Configure / disable
 
-Everything lives in `data.js → guest`:
+Everything lives in `js/data.js → guest`:
 
 ```js
 guest: {
   enabled: true,        /* false = ignore URL names entirely */
   param: "to",          /* query parameter name             */
-  pathPrefix: "to",     /* pretty-URL segment  /to/Name     */
+  pathPrefix: "to",     /* pretty-URL segment  /to/slug     */
   label: "សូមគោរពអញ្ជើញ",
   inviteeLabel: "ជូនចំពោះ",
   maxLength: 60,
+  list: {
+    "sok-ratana": "សុខ រតនា នឹងភរិយា",
+  },
 },
 ```
 

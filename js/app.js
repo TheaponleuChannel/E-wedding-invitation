@@ -24,8 +24,23 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Personalized guest name from the URL -----------------------
-     Supports  ?to=ឈ្មោះ  (query)  and  /to/ឈ្មោះ  (pretty path)          */
+     Supports  /to/sok-ratana  (pretty slug),  ?to=sok-ratana  (query slug),
+     and direct names  ?to=ឈ្មោះ  or  /to/ឈ្មោះ  as fallback.              */
   const guestCfg = D.guest || { param: "to", pathPrefix: "to", maxLength: 60 };
+  const normalizeSlug = (value = "") =>
+    String(value).trim().toLowerCase().replace(/^\/+|\/+$/g, "");
+
+  const resolveGuestSlug = (raw) => {
+    const map = guestCfg.list;
+    if (!raw || !map || typeof map !== "object") return raw;
+    if (Object.prototype.hasOwnProperty.call(map, raw)) return map[raw];
+    const normalized = normalizeSlug(raw);
+    for (const [slug, fullName] of Object.entries(map)) {
+      if (normalizeSlug(slug) === normalized) return fullName;
+    }
+    return raw;
+  };
+
   const readGuestName = () => {
     let raw = "";
     try {
@@ -39,7 +54,8 @@
         try { raw = decodeURIComponent(m[1]); } catch (_) { raw = m[1]; }
       }
     }
-    return raw.replace(/\s+/g, " ").trim().slice(0, guestCfg.maxLength || 60);
+    const resolved = resolveGuestSlug(raw.trim());
+    return String(resolved || "").replace(/\s+/g, " ").trim().slice(0, guestCfg.maxLength || 60);
   };
   const guestName = guestCfg.enabled === false ? "" : readGuestName();
 
@@ -637,7 +653,7 @@
         behavior: prefersReducedMotion() ? "auto" : "smooth",
         block: "start",
       });
-      history.replaceState(null, "", id);
+      history.replaceState(null, "", window.location.pathname + window.location.search + id);
       /* Instant active feedback on menu taps */
       if (a.classList.contains("nav__link")) setActiveLink(id);
     });

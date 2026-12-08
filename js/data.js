@@ -15,17 +15,56 @@ const WEDDING_DATA = {
   },
 
   /* ---- Personalized guest links -----------------------------------------
-     Each invitee can receive a unique URL carrying their name:
-       https://your-domain.com/?to=ឈ្មោះភ្ញៀវ        (works everywhere)
-       https://your-domain.com/to/ឈ្មោះភ្ញៀវ        (pretty URL — needs a rewrite rule)
-     The name is shown on the invitation and pre-filled in the RSVP form. */
+     Map short English slugs to full Khmer guest names for clean URLs:
+       https://your-domain.com/to/sok-ratana        (pretty URL via vercel.json)
+       https://your-domain.com/?to=sok-ratana       (works on every host)
+     Direct names via ?to=ឈ្មោះភ្ញៀវ still work as a fallback for unmapped guests.
+     The resolved name is shown on the invitation and pre-filled in RSVP. */
   guest: {
     enabled: true,
     param: "to",            /* query parameter name  */
-    pathPrefix: "to",       /* pretty-URL path segment  /to/Name  */
+    pathPrefix: "to",       /* pretty-URL path segment  /to/slug  */
     label: "សូមគោរពអញ្ជើញ",
     inviteeLabel: "ជូនចំពោះ",
     maxLength: 60,
+    /* Short ASCII slug (case-insensitive) -> full display name */
+    list: {
+      "hang-kimheur": "បងប្រុស ហង្ស គឹមហឺ នឹង មនុស្សពិសេស",
+      "hun-daravithya": "បងប្រុស ហ៊ុន ដារ៉ាវិទ្យានិង សោជាពិសេស",
+      "kmouy-nai": "ក្មួយណៃ និង មនុស្សពិសេស",
+      "hin-hour": "លោក ហុីនហួរ និង ភរិយា",
+      "at-soknai": "កញ្ញា អាតសុខណៃ និង មនុស្សពិសេស",
+      "reaksmey-sreyret": "លោកស្រី រស្មី ស្រីរ៉េត និង ស្វាមី",
+      "lin-leakhena": "លោកស្រី លីន លក្ខិណា នឹង ស្វាមី",
+      "soe-chaiya": "លោកស្រី សឺ ឆៃយ៉ា និង ស្វាមី",
+      "kan-channy": "លោកស្រី កាន់ ចាន់នី និង ស្វាមី",
+      "long-sophea": "លោកឡុង សុភា នឹង មនុស្សពិសេស",
+      "chan-sreynith": "កញ្ញា ចាន់ ស្រីនិត នឹង មនុស្សពិសេស",
+      "seng-laihouy": "កញ្ញា សេង ឡៃហួយ និង មនុស្សពិសេស",
+      "song-pisey": "កញ្ញា សុង ពិសី និង មនុស្សពិសេស",
+      "sak-vanny": "កញ្ញា សាក់ វណ្ណី នឹង សង្សា",
+      "that-thyleu": "លោកស្រី ថាត ធីលឹ នឹង ស្វាមី",
+      "lim-panha": "បងប្រុស លឹម បញ្ញា នឹង មនុស្សពិសេស",
+      "loch-sreyleak": "លោកស្រី ឡុច ស្រីលក័្ខ នឹង ស្វាមី",
+      "ven-sophanith": "ប្អូនស្រី វិន សុផានិត នឹង គូដណ្តឹង",
+      "hun-sopanha": "ប្អូនប្រុស ហ៊ុន សុបញ្ញា នឹង មនុស្សពិសេស",
+      "ren-rotha": "ប្អូនប្រុស រ៉ែន រដ្ធា នឹង មនុស្សពិសេស",
+      "hun-chantra": "ប្អូនប្រុស ហ៊ុន ចន្ត្រា នឹង មនុស្សពិសេស",
+      "hang-kimhin": "បងប្រុស ហង់្ស គីមហុីន នឹង ភរិយា",
+      "hang-saroun": "បងស្រី ហង់្ស សារួន នឹង ស្វាមី",
+      "thy-bunthai": "លោក ធី ប៊ុនថៃ នឹង មនុស្សពិសេស",
+      "pak-chengkong": "លោក ប៉ាក់ ឆេងគ័ង នឹង មនុស្សពិសេស",
+      "siek-ponleu": "លោក សៀក ពន្លឺ នឹង គូដណ្តឹង",
+      "sum-chanpov": "បងស្រី ស៊ុំ ចាន់ពៅ នឹង ស្វាមី",
+      "run-socheata": "បងស្រី រុន សុជាតា នឹង ស្វាមី",
+      "doeun-kunthea": "បងស្រី ឌឿន គន្ធា នឹង ស្វាមី",
+      "doeun-chanthou": "បងស្រី ឌឿន ចន្ធូរ នឹង ស្វាមី",
+      "doeun-vanny": "បងស្រី ឌឿន វ៉ាន់នី នឹង មនុស្សពិសេស",
+      "leang-kolab": "ប្អូនស្រី លាង កូលាប នឹង ស្វាមី",
+      "than-sokun": "ក្មួយស្រី ថាន់ សុគន្ធ នឹង គូដណ្តឹង",
+      "roeun-dathi": "ប្អូនប្រុស រើន ដាទិ នឹង មនុស្សពិសេស",
+      "hang-vonthor": "ប្អូនប្រុស ហង់្ស វន័្តរ នឹង មនុស្សពិសេស",
+    },
   },
 
   /* ---- Couple ----------------------------------------------------------- */
@@ -102,8 +141,8 @@ const WEDDING_DATA = {
     items: [
       {
         icon: "🌸",
-        year: "២០២១",
-        yearEn: "2021",
+        year: "២០២៦",
+        yearEn: "2026",
         title: "ជំនួបដំបូង",
         titleEn: "First Meeting",
         text: "យើងបានជួបគ្នាដំបូងនៅក្នុងពិធីខួបកំណើតមិត្តភក្តិរួមគ្នា ដោយចៃដន្យដ៏ផ្អែមល្ហែមមួយ។ ស្នាមញញឹមដំបូងនោះ បានក្លាយជាដើមចំណុចនៃរឿងរ៉ាវស្នេហារបស់យើងខ្ញុំ។",
@@ -111,8 +150,8 @@ const WEDDING_DATA = {
       },
       {
         icon: "🍽️",
-        year: "២០២៥",
-        yearEn: "2025",
+        year: "២០២៦",
+        yearEn: "2026",
         title: "កាលបរិច្ឆេទដំបូង",
         titleEn: "First Date",
         text: "លើកដំបូងដែលយើងបានទៅញ៉ាំអាហារជុំគ្នាតែពីរនាក់ នៅភោជនីយដ្ឋានតូចមួយជាប់មាត់ទន្លេ។ ចាប់ពីថ្ងៃនោះមក យើងដឹងថាចង់ចំណាយពេលវេលាជាមួយគ្នាកាន់តែច្រើន។",
@@ -120,8 +159,8 @@ const WEDDING_DATA = {
       },
       {
         icon: "💍",
-        year: "២០២៦",
-        yearEn: "2026",
+        year: "០៤-៥-២០២៦",
+        yearEn: "04-05-2026",
         title: "ពិធីភ្ជាប់ពាក្យ",
         titleEn: "Engagement",
         text: "នៅចំពោះមុខឪពុកម្តាយ និងសាច់ញាតិទាំងសងខាង យើងបានភ្ជាប់ពាក្យជាផ្លូវការ ដោយមានចិត្តរីករាយ និងសេចក្តីស្រឡាញ់យ៉ាងជ្រាលជ្រៅ។",

@@ -1,0 +1,11 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/to/css/:file", "destination": "/css/:file" },
+    { "source": "/to/js/:file", "destination": "/js/:file" },
+    { "source": "/to/images/:file", "destination": "/images/:file" },
+    { "source": "/to/audio/:file", "destination": "/audio/:file" },
+    { "source": "/to/:slug", "destination": "/index.html" }
+  ]
+}
