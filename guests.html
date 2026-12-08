@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>បញ្ជីតំណភ្ជាប់ភ្ញៀវ | Guest Invitation Links</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Inter:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ivory: #faf8f2;
+      --cream: #f2eddf;
+      --paper: #fffdf9;
+      --gold: #bd9657;
+      --gold-deep: #92703a;
+      --gold-light: #eadbb7;
+      --jade: #31594b;
+      --jade-soft: #e6f2ed;
+      --ink: #28271f;
+      --ink-soft: #625b4e;
+      --line: rgba(151, 117, 61, 0.26);
+      --shadow-sm: 0 6px 18px rgba(68, 55, 35, 0.06);
+      --font-kh: "Noto Sans Khmer", "Battambang", "Khmer OS Battambang", system-ui, sans-serif;
+      --font-en: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-kh);
+      color: var(--ink);
+      background: var(--ivory);
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    .header {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .header__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      color: var(--gold-deep);
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .badge--sent {
+      background: var(--jade-soft);
+      border-color: rgba(49, 89, 75, 0.25);
+      color: var(--jade);
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(189, 150, 87, 0.18);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.18s, border-color 0.18s, color 0.18s;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: var(--cream);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn--primary {
+      background: linear-gradient(135deg, var(--gold-deep), var(--gold));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn--primary:hover {
+      background: linear-gradient(135deg, #7e5f30, var(--gold-deep));
+      color: #fff;
+    }
+
+    .btn--copied {
+      background: var(--jade) !important;
+      border-color: var(--jade) !important;
+      color: #fff !important;
+    }
+
+    .btn--sm {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 0.82rem;
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guest-card {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .guest-card.is-sent {
+      background: #f6faf8;
+      border-color: rgba(49, 89, 75, 0.28);
+    }
+
+    .guest-card__num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--cream);
+      color: var(--gold-deep);
+      font-family: var(--font-en);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guest-card.is-sent .guest-card__num {
+      background: var(--jade-soft);
+      color: var(--jade);
+    }
+
+    .guest-card__info {
+      min-width: 0;
+    }
+
+    .guest-card__name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .guest-card__url {
+      display: inline-block;
+      margin-top: 2px;
+      font-family: var(--font-en);
+      font-size: 0.82rem;
+      color: var(--gold-deep);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .guest-card__url:hover {
+      text-decoration: underline;
+    }
+
+    .guest-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .sent-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 6px;
+    }
+
+    .sent-toggle input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--jade);
+      cursor: pointer;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--paper);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      color: var(--ink-soft);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 820px) {
+      .guest-card {
+        grid-template-columns: 34px 1fr;
+      }
+
+      .guest-card__actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div class="header__top">
+        <div>
+          <h1 class="title">💌 បញ្ជីតំណភ្ជាប់អញ្ជើញភ្ញៀវ</h1>
+          <p class="subtitle">ចុច «ចម្លងតំណភ្ជាប់» ដើម្បីផ្ញើជូនភ្ញៀវម្នាក់ៗ</p>
+        </div>
+        <div class="stats">
+          <span class="badge" id="totalBadge">សរុប៖ 0</span>
+          <span class="badge badge--sent" id="sentBadge">បានផ្ញើ៖ 0</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label for="searchInput">ស្វែងរកឈ្មោះ </label>
+          <input id="searchInput" class="input" type="search" placeholder="វាយឈ្មោះភ្ញៀវ ...">
+        </div>
+      </div>
+    </header>
+
+    <section class="list" id="guestList" aria-label="បញ្ជីភ្ញៀវ"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const GUEST_LIST = {
+        "hang-kimheur": "បងប្រុស ហង្ស គឹមហឺ នឹង មនុស្សពិសេស",
+        "hun-daravithya": "បងប្រុស ហ៊ុន ដារ៉ាវិទ្យានិង សោជាពិសេស",
+        "kmouy-nai": "ក្មួយណៃ និង មនុស្សពិសេស",
+        "hin-hour": "លោក ហុីនហួរ និង ភរិយា",
+        "at-soknai": "កញ្ញា អាតសុខណៃ និង មនុស្សពិសេស",
+        "reaksmey-sreyret": "លោកស្រី រស្មី ស្រីរ៉េត និង ស្វាមី",
+        "lin-leakhena": "លោកស្រី លីន លក្ខិណា នឹង ស្វាមី",
+        "soe-chaiya": "លោកស្រី សឺ ឆៃយ៉ា និង ស្វាមី",
+        "kan-channy": "លោកស្រី កាន់ ចាន់នី និង ស្វាមី",
+        "long-sophea": "លោកឡុង សុភា នឹង មនុស្សពិសេស",
+        "chan-sreynith": "កញ្ញា ចាន់ ស្រីនិត នឹង មនុស្សពិសេស",
+        "seng-laihouy": "កញ្ញា សេង ឡៃហួយ និង មនុស្សពិសេស",
+        "song-pisey": "កញ្ញា សុង ពិសី និង មនុស្សពិសេស",
+        "sak-vanny": "កញ្ញា សាក់ វណ្ណី នឹង សង្សា",
+        "that-thyleu": "លោកស្រី ថាត ធីលឹ នឹង ស្វាមី",
+        "lim-panha": "បងប្រុស លឹម បញ្ញា នឹង មនុស្សពិសេស",
+        "loch-sreyleak": "លោកស្រី ឡុច ស្រីលក័្ខ នឹង ស្វាមី",
+        "ven-sophanith": "ប្អូនស្រី វិន សុផានិត នឹង គូដណ្តឹង",
+        "hun-sopanha": "ប្អូនប្រុស ហ៊ុន សុបញ្ញា នឹង មនុស្សពិសេស",
+        "ren-rotha": "ប្អូនប្រុស រ៉ែន រដ្ធា នឹង មនុស្សពិសេស",
+        "hun-chantra": "ប្អូនប្រុស ហ៊ុន ចន្ត្រា នឹង មនុស្សពិសេស",
+        "hang-kimhin": "បងប្រុស ហង់្ស គីមហុីន នឹង ភរិយា",
+        "hang-saroun": "បងស្រី ហង់្ស សារួន នឹង ស្វាមី",
+        "thy-bunthai": "លោក ធី ប៊ុនថៃ នឹង មនុស្សពិសេស",
+        "pak-chengkong": "លោក ប៉ាក់ ឆេងគ័ង នឹង មនុស្សពិសេស",
+        "siek-ponleu": "លោក សៀក ពន្លឺ នឹង គូដណ្តឹង",
+        "sum-chanpov": "បងស្រី ស៊ុំ ចាន់ពៅ នឹង ស្វាមី",
+        "run-socheata": "បងស្រី រុន សុជាតា នឹង ស្វាមី",
+        "doeun-kunthea": "បងស្រី ឌឿន គន្ធា នឹង ស្វាមី",
+        "doeun-chanthou": "បងស្រី ឌឿន ចន្ធូរ នឹង ស្វាមី",
+        "doeun-vanny": "បងស្រី ឌឿន វ៉ាន់នី នឹង មនុស្សពិសេស",
+        "leang-kolab": "ប្អូនស្រី លាង កូលាប នឹង ស្វាមី",
+        "than-sokun": "ក្មួយស្រី ថាន់ សុគន្ធ នឹង គូដណ្តឹង",
+        "roeun-dathi": "ប្អូនប្រុស រើន ដាទិ នឹង មនុស្សពិសេស",
+        "hang-vonthor": "ប្អូនប្រុស ហង់្ស វន័្តរ នឹង មនុស្សពិសេស",
+      };
+
+      const paramName = "to";
+      const SENT_KEY = "kw_guest_links_sent";
+      const DEFAULT_BASE = "https://e-wedding-invitation-green.vercel.app";
+      const BASE_URL = (
+        window.location.protocol.startsWith("http") &&
+        window.location.hostname !== "localhost" &&
+        window.location.hostname !== "127.0.0.1"
+          ? window.location.origin
+          : DEFAULT_BASE
+      ).replace(/\/+$/, "");
+
+      const listEl = document.getElementById("guestList");
+      const searchInput = document.getElementById("searchInput");
+      const totalBadge = document.getElementById("totalBadge");
+      const sentBadge = document.getElementById("sentBadge");
+      const toastEl = document.getElementById("toast");
+
+      const loadSent = () => {
+        try {
+          return new Set(JSON.parse(localStorage.getItem(SENT_KEY) || "[]"));
+        } catch (_) {
+          return new Set();
+        }
+      };
+
+      const saveSent = (set) => {
+        try {
+          localStorage.setItem(SENT_KEY, JSON.stringify(Array.from(set)));
+        } catch (_) { /* ignore private mode */ }
+      };
+
+      const sentSlugs = loadSent();
+
+      const escapeHTML = (str = "") =>
+        String(str).replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        }[c]));
+
+      const allGuests = Object.entries(GUEST_LIST).map(([slug, name], index) => ({
+        index: index + 1,
+        slug,
+        name,
+      }));
+
+      const buildUrl = (slug) =>
+        `${BASE_URL}/?${paramName}=${encodeURIComponent(slug)}`;
+
+      const buildInviteMessage = (name, url) =>
+        `សូមគោរពអញ្ជើញ ${name} ចូលរួមជាអធិបតីក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ 🌸\nសូមចុចមើលលិខិតអញ្ជើញ៖ ${url}`;
+
+      let toastTimer = 0;
+      const showToast = (msg) => {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2000);
+      };
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      };
+
+      const flashButton = (btn, label) => {
+        const original = btn.dataset.originalLabel || btn.textContent;
+        btn.dataset.originalLabel = original;
+        btn.textContent = label;
+        btn.classList.add("btn--copied");
+        clearTimeout(Number(btn.dataset.timer || 0));
+        btn.dataset.timer = String(
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove("btn--copied");
+          }, 1500)
+        );
+      };
+
+      const getFilteredGuests = () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) return allGuests;
+        return allGuests.filter(
+          (g) => g.name.toLowerCase().includes(q) || g.slug.toLowerCase().includes(q)
+        );
+      };
+
+      const updateStats = () => {
+        totalBadge.textContent = `សរុប៖ ${allGuests.length}`;
+        const sentCount = allGuests.filter((g) => sentSlugs.has(g.slug)).length;
+        sentBadge.textContent = `បានផ្ញើ៖ ${sentCount} / ${allGuests.length}`;
+      };
+
+      const render = () => {
+        const guests = getFilteredGuests();
+        updateStats();
+
+        if (!guests.length) {
+          listEl.innerHTML = `<div class="empty">មិនមានឈ្មោះភ្ញៀវត្រូវគ្នាទេ។</div>`;
+          return;
+        }
+
+        listEl.innerHTML = guests.map((g) => {
+          const url = buildUrl(g.slug);
+          const isSent = sentSlugs.has(g.slug);
+          return `
+            <article class="guest-card ${isSent ? "is-sent" : ""}" data-slug="${escapeHTML(g.slug)}">
+              <span class="guest-card__num">${g.index}</span>
+              <div class="guest-card__info">
+                <p class="guest-card__name">${escapeHTML(g.name)}</p>
+                <a class="guest-card__url" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHTML(url)}
+                </a>
+              </div>
+              <div class="guest-card__actions">
+                <button type="button" class="btn btn--primary btn--sm" data-copy-link="${escapeHTML(g.slug)}">
+                  🔗 ចម្លងតំណភ្ជាប់
+                </button>
+                <button type="button" class="btn btn--sm" data-copy-msg="${escapeHTML(g.slug)}">
+                  💬 ចម្លងសារអញ្ជើញ
+                </button>
+                <label class="sent-toggle">
+                  <input type="checkbox" data-sent="${escapeHTML(g.slug)}" ${isSent ? "checked" : ""}>
+                  <span>បានផ្ញើ</span>
+                </label>
+              </div>
+            </article>`;
+        }).join("");
+      };
+
+      listEl.addEventListener("click", async (e) => {
+        const linkBtn = e.target.closest("[data-copy-link]");
+        if (linkBtn) {
+          const slug = linkBtn.dataset.copyLink;
+          const guest = allGuests.find((g) => g.slug === slug);
+          if (!guest) return;
+          try {
+            await copyText(buildUrl(slug));
+            flashButton(linkBtn, "✓ បានចម្លង");
+            showToast(`បានចម្លងតំណភ្ជាប់៖ ${guest.name}`);
+          } catch (_) {
+            showToast("មិនអាចចម្លងបានទេ សូមចម្លងដោយដៃ");
+          }
+          return;
+        }
+
+        const msgBtn = e.target.closest("[data-copy-msg]");
+        if (msgBtn) {
+          const slug = msgBtn.dataset.copyMsg;
+          const guest = allGuests.find((g) => g.slug === slug);
+          if (!guest) return;
+          try {
+            await copyText(buildInviteMessage(guest.name, buildUrl(slug)));
+            flashButton(msgBtn, "✓ បានចម្លង");
+            showToast(`បានចម្លងសារអញ្ជើញ៖ ${guest.name}`);
+          } catch (_) {
+            showToast("មិនអាចចម្លងបានទេ សូមចម្លងដោយដៃ");
+          }
+        }
+      });
+
+      listEl.addEventListener("change", (e) => {
+        const checkbox = e.target.closest("[data-sent]");
+        if (!checkbox) return;
+        const slug = checkbox.dataset.sent;
+        if (checkbox.checked) sentSlugs.add(slug);
+        else sentSlugs.delete(slug);
+        saveSent(sentSlugs);
+        const card = checkbox.closest(".guest-card");
+        if (card) card.classList.toggle("is-sent", checkbox.checked);
+        updateStats();
+      });
+
+      searchInput.addEventListener("input", render);
+
+      render();
+    })();
+  </script>
+</body>
+</html>

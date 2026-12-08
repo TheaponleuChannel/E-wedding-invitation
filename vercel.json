@@ -1,7 +1,8 @@
 {
-  "cleanUrls": true,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/guests", "destination": "/guests.html" },
     { "source": "/to/css/:file", "destination": "/css/:file" },
     { "source": "/to/js/:file", "destination": "/js/:file" },
     { "source": "/to/images/:file", "destination": "/images/:file" },
