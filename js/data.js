@@ -40,7 +40,7 @@ const WEDDING_DATA = {
       initial: "S",
     },
     bride: {
-      name: "វីន សុផាន់ណា",
+      name: "វិន សុផាន់ណា",
       nameLatin: "Ven Sophanna",
       role: "កូនក្រមុំ",
       roleEn: "The Bride",
