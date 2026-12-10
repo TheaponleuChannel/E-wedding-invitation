@@ -97,12 +97,6 @@
       color: var(--ink);
     }
 
-    .badge--sent {
-      background: var(--jade-soft);
-      border-color: rgba(49, 89, 75, 0.25);
-      color: var(--jade);
-    }
-
     .controls {
       display: grid;
       grid-template-columns: 1fr;
@@ -210,11 +204,6 @@
       transition: opacity 0.2s, border-color 0.2s, background 0.2s;
     }
 
-    .guest-card.is-sent {
-      background: #f6faf8;
-      border-color: rgba(49, 89, 75, 0.28);
-    }
-
     .guest-card__num {
       width: 34px;
       height: 34px;
@@ -228,11 +217,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .guest-card.is-sent .guest-card__num {
-      background: var(--jade-soft);
-      color: var(--jade);
     }
 
     .guest-card__info {
@@ -267,24 +251,6 @@
       align-items: center;
       gap: 8px;
       justify-content: flex-end;
-    }
-
-    .sent-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      cursor: pointer;
-      user-select: none;
-      padding: 4px 6px;
-    }
-
-    .sent-toggle input {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--jade);
-      cursor: pointer;
     }
 
     .empty {
@@ -348,7 +314,6 @@
         </div>
         <div class="stats">
           <span class="badge" id="totalBadge">សរុប៖ 0</span>
-          <span class="badge badge--sent" id="sentBadge">បានផ្ញើ៖ 0</span>
         </div>
       </div>
 
@@ -415,7 +380,6 @@
       };
 
       const paramName = "to";
-      const SENT_KEY = "kw_guest_links_sent";
       const DEFAULT_BASE = "https://e-wedding-invitation-green.vercel.app";
       const BASE_URL = (
         window.location.protocol.startsWith("http") &&
@@ -428,24 +392,7 @@
       const listEl = document.getElementById("guestList");
       const searchInput = document.getElementById("searchInput");
       const totalBadge = document.getElementById("totalBadge");
-      const sentBadge = document.getElementById("sentBadge");
       const toastEl = document.getElementById("toast");
-
-      const loadSent = () => {
-        try {
-          return new Set(JSON.parse(localStorage.getItem(SENT_KEY) || "[]"));
-        } catch (_) {
-          return new Set();
-        }
-      };
-
-      const saveSent = (set) => {
-        try {
-          localStorage.setItem(SENT_KEY, JSON.stringify(Array.from(set)));
-        } catch (_) { /* ignore private mode */ }
-      };
-
-      const sentSlugs = loadSent();
 
       const escapeHTML = (str = "") =>
         String(str).replace(/[&<>"']/g, (c) => ({
@@ -464,9 +411,6 @@
 
       const buildUrl = (slug) =>
         `${BASE_URL}/?${paramName}=${encodeURIComponent(slug)}`;
-
-      const buildInviteMessage = (name, url) =>
-        `សូមគោរពអញ្ជើញ ${name} ចូលរួមជាអធិបតីក្នុងពិធីមង្គលការរបស់យើងខ្ញុំ 🌸\nសូមចុចមើលលិខិតអញ្ជើញ៖ ${url}`;
 
       let toastTimer = 0;
       const showToast = (msg) => {
@@ -516,8 +460,6 @@
 
       const updateStats = () => {
         totalBadge.textContent = `សរុប៖ ${allGuests.length}`;
-        const sentCount = allGuests.filter((g) => sentSlugs.has(g.slug)).length;
-        sentBadge.textContent = `បានផ្ញើ៖ ${sentCount} / ${allGuests.length}`;
       };
 
       const render = () => {
@@ -531,9 +473,8 @@
 
         listEl.innerHTML = guests.map((g) => {
           const url = buildUrl(g.slug);
-          const isSent = sentSlugs.has(g.slug);
           return `
-            <article class="guest-card ${isSent ? "is-sent" : ""}" data-slug="${escapeHTML(g.slug)}">
+            <article class="guest-card" data-slug="${escapeHTML(g.slug)}">
               <span class="guest-card__num">${g.index}</span>
               <div class="guest-card__info">
                 <p class="guest-card__name">${escapeHTML(g.name)}</p>
@@ -545,13 +486,6 @@
                 <button type="button" class="btn btn--primary btn--sm" data-copy-link="${escapeHTML(g.slug)}">
                   🔗 ចម្លងតំណភ្ជាប់
                 </button>
-                <button type="button" class="btn btn--sm" data-copy-msg="${escapeHTML(g.slug)}">
-                  💬 ចម្លងសារអញ្ជើញ
-                </button>
-                <label class="sent-toggle">
-                  <input type="checkbox" data-sent="${escapeHTML(g.slug)}" ${isSent ? "checked" : ""}>
-                  <span>បានផ្ញើ</span>
-                </label>
               </div>
             </article>`;
         }).join("");
@@ -559,45 +493,17 @@
 
       listEl.addEventListener("click", async (e) => {
         const linkBtn = e.target.closest("[data-copy-link]");
-        if (linkBtn) {
-          const slug = linkBtn.dataset.copyLink;
-          const guest = allGuests.find((g) => g.slug === slug);
-          if (!guest) return;
-          try {
-            await copyText(buildUrl(slug));
-            flashButton(linkBtn, "✓ បានចម្លង");
-            showToast(`បានចម្លងតំណភ្ជាប់៖ ${guest.name}`);
-          } catch (_) {
-            showToast("មិនអាចចម្លងបានទេ សូមចម្លងដោយដៃ");
-          }
-          return;
+        if (!linkBtn) return;
+        const slug = linkBtn.dataset.copyLink;
+        const guest = allGuests.find((g) => g.slug === slug);
+        if (!guest) return;
+        try {
+          await copyText(buildUrl(slug));
+          flashButton(linkBtn, "✓ បានចម្លង");
+          showToast(`បានចម្លងតំណភ្ជាប់៖ ${guest.name}`);
+        } catch (_) {
+          showToast("មិនអាចចម្លងបានទេ សូមចម្លងដោយដៃ");
         }
-
-        const msgBtn = e.target.closest("[data-copy-msg]");
-        if (msgBtn) {
-          const slug = msgBtn.dataset.copyMsg;
-          const guest = allGuests.find((g) => g.slug === slug);
-          if (!guest) return;
-          try {
-            await copyText(buildInviteMessage(guest.name, buildUrl(slug)));
-            flashButton(msgBtn, "✓ បានចម្លង");
-            showToast(`បានចម្លងសារអញ្ជើញ៖ ${guest.name}`);
-          } catch (_) {
-            showToast("មិនអាចចម្លងបានទេ សូមចម្លងដោយដៃ");
-          }
-        }
-      });
-
-      listEl.addEventListener("change", (e) => {
-        const checkbox = e.target.closest("[data-sent]");
-        if (!checkbox) return;
-        const slug = checkbox.dataset.sent;
-        if (checkbox.checked) sentSlugs.add(slug);
-        else sentSlugs.delete(slug);
-        saveSent(sentSlugs);
-        const card = checkbox.closest(".guest-card");
-        if (card) card.classList.toggle("is-sent", checkbox.checked);
-        updateStats();
       });
 
       searchInput.addEventListener("input", render);
